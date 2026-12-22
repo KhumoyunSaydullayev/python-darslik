@@ -188,17 +188,19 @@ var App = (function () {
     var started = t.done > 0;
     page.innerHTML =
       '<section class="hero">' +
-        '<div>' +
-          '<span class="hero-badge"><i>✓</i>Bepul · özbek tilida · brauzerda işlaydi</span>' +
-          '<h1>Pythonni <em>noldan</em> örganing — tuşunib, yozib, tekşirib.</h1>' +
-          '<p class="lead">Har bir mavzu alohida darsda soddalab tuşuntirilgan. Kodni şu sahifaning özida özgartirib işga tuşirasiz, har bir bob oxirida esa test bilan bilimingizni tekşirasiz.</p>' +
+        '<h1>Pythonni noldan örganing: öqing, yozing, tekşiring.</h1>' +
+        '<div class="hero-text">' +
+          '<p class="lead">Har bir mavzu alohida darsda soddalab tuşuntirilgan. Kodni şu sahifaning özida özgartirib işga tuşirasiz, har bir bob oxirida esa test bilan bilimingizni tekşirasiz. Bepul, özbek tilida, heç narsa örnatmasdan.</p>' +
           '<div class="hero-cta">' +
-            '<a class="btn primary" href="' + nextLink + '">' + (started ? 'Davom ettiriş' : 'Örganişni boşlaş') +
-              ' <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>' +
+            '<a class="btn primary" href="' + nextLink + '">' + (started ? 'Davom ettiriş' : 'Birinçi darsni boşlaş') + '</a>' +
             '<a class="btn ghost" href="#/ch/1">Kurs rejasini köriş</a>' +
           '</div>' +
         '</div>' +
-        '<div class="hero-code"></div>' +
+        '<div class="hero-code">' +
+          '<p class="hero-note hand">Bu kod haqiqiy — özgartiring<br>va işga tuşiring!</p>' +
+          '<svg class="hero-arrow" viewBox="0 0 120 70" aria-hidden="true"><path d="M6 10 C 40 4, 78 12, 100 52" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M86 46 L101 56 L104 38" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          '<span class="tape t1" aria-hidden="true"></span><span class="tape t2" aria-hidden="true"></span>' +
+        '</div>' +
       '</section>' +
       '<div class="stats">' +
         '<div class="stat"><b>' + COURSE.length + '</b><span>bob</span></div>' +
@@ -263,7 +265,7 @@ print("Ketdik! 🚀")`;
     var sister = '<div class="ft-sisters">' + SISTERS.map(function (x) {
       return '<a class="ft-sister" href="' + x.url + '" target="_blank" rel="noopener">' +
         '<span class="ft-sister-mark" style="background:' + x.color + '" aria-hidden="true">' + x.mark + '</span>' +
-        '<span><b>' + x.title + ' →</b><small>' + x.sub + '</small></span></a>';
+        '<span><b>' + x.title + '</b><small>' + x.sub + '</small></span></a>';
     }).join('') + '</div>';
     var contacts = '<div class="ft-contacts">' + CONTACTS.map(function (c) {
       var ext = c.url.indexOf('mailto:') === 0 ? '' : ' target="_blank" rel="noopener noreferrer"';
@@ -300,7 +302,7 @@ print("Ketdik! 🚀")`;
     page.innerHTML =
       '<div class="crumbs"><a href="#/">Boş sahifa</a><span class="sep">/</span><span>' + ch.n + '-bob</span></div>' +
       '<section class="ch-hero" data-n="' + ch.n + '" style="--hue:' + hue + '">' +
-        '<span class="kicker" style="color:' + hue + '">' + ch.n + '-bob</span>' +
+        '<span class="kicker hand">' + ch.n + '-bob</span>' +
         '<h1>' + esc(ch.title) + '</h1>' +
         '<p class="lead">' + esc(ch.desc) + '</p>' +
         '<div class="meta" style="margin:0"><span class="chip">' + st.total + ' dars</span><span class="chip">' + ch.quiz.length + ' savollik test</span>' +
@@ -350,7 +352,7 @@ print("Ketdik! 🚀")`;
     var mins = Math.max(3, Math.round((dedent(ls.b).split(/\s+/).length + 40) / 120));
     page.innerHTML =
       '<div class="crumbs"><a href="#/">Boş sahifa</a><span class="sep">/</span><a href="#/ch/' + ch.n + '">' + ch.n + '. ' + esc(ch.title) + '</a></div>' +
-      '<span class="kicker" style="color:' + hue + '">' + ch.n + '-bob · ' + l + '-dars</span>' +
+      '<span class="kicker hand">' + ch.n + '-bob, ' + l + '-dars</span>' +
       '<h1>' + esc(ls.t) + '</h1>' +
       '<div class="meta"><span class="chip">' + l + ' / ' + ch.lessons.length + '</span><span class="chip">~' + mins + ' daqiqa</span>' +
         '<span class="chip ok done-chip"' + (isDone(ch.n, l) ? '' : ' hidden') + '>✓ Tugatilgan</span></div>' +
@@ -436,7 +438,7 @@ print("Ketdik! 🚀")`;
     var prev = P.quiz[ch.n];
     page.innerHTML =
       '<div class="crumbs"><a href="#/">Boş sahifa</a><span class="sep">/</span><a href="#/ch/' + ch.n + '">' + ch.n + '. ' + esc(ch.title) + '</a><span class="sep">/</span><span>Test</span></div>' +
-      '<div class="quiz-wrap"><span class="kicker" style="color:' + hue + '">' + ch.n + '-bob testi</span><h1>' + esc(ch.title) + '</h1><div class="quiz-body"></div></div>';
+      '<div class="quiz-wrap"><span class="kicker hand">' + ch.n + '-bob testi</span><h1>' + esc(ch.title) + '</h1><div class="quiz-body"></div></div>';
     var body = page.querySelector('.quiz-body');
 
     function intro() {
@@ -464,7 +466,7 @@ print("Ketdik! 🚀")`;
           '<div class="opts">' + q.o.map(function (o, i) {
             return '<button class="opt" data-i="' + i + '"><span class="key">' + 'ABCD'[i] + '</span><span>' + inline(o) + '</span></button>';
           }).join('') + '</div><div class="feedback"></div>' +
-          '<div class="quiz-actions"><button class="btn primary sm nextq" hidden>' + (cur === qs.length - 1 ? 'Natijani köriş' : 'Keyingi savol →') + '</button></div></div>';
+          '<div class="quiz-actions"><button class="btn primary sm nextq" hidden>' + (cur === qs.length - 1 ? 'Natijani köriş' : 'Keyingi savol') + '</button></div></div>';
         var fb = body.querySelector('.feedback'), nb = body.querySelector('.nextq');
         body.querySelectorAll('.opt').forEach(function (b) {
           b.addEventListener('click', function () {
@@ -500,7 +502,7 @@ print("Ketdik! 🚀")`;
           '<div class="result"><div class="result-ring" style="--p:' + pct + ';--c:' + (passed ? 'var(--ok)' : 'var(--warn)') + '"><div>' + pct + '%</div></div>' +
           '<h2>' + title + '</h2><p>' + score + ' ta töğri javob, jami ' + total + ' ta savoldan. ' + msg + '</p>' +
           '<div class="hero-cta" style="justify-content:center"><button class="btn ghost again">Qayta topşiriş</button>' +
-          (nextOf(ch.n, ch.lessons.length + 1) ? '<a class="btn primary" href="' + nextOf(ch.n, ch.lessons.length + 1).href + '">Keyingi bob →</a>' : '<a class="btn primary" href="#/">Boş sahifa</a>') + '</div>' +
+          (nextOf(ch.n, ch.lessons.length + 1) ? '<a class="btn primary" href="' + nextOf(ch.n, ch.lessons.length + 1).href + '">Keyingi bob</a>' : '<a class="btn primary" href="#/">Boş sahifa</a>') + '</div>' +
           '<div class="review">' + answers.map(function (a, i) {
             var qText = a.q.q.split('\n')[0];
             return '<div class="review-item ' + (a.ok ? 'ok' : 'bad') + '"><div><strong>' + (i + 1) + '.</strong> ' + inline(qText) + '</div>' +
