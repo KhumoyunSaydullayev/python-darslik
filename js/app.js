@@ -244,7 +244,8 @@ print("Ketdik! 🚀")`;
   // Boşqa darsliklar (footer kartalari)
   var SISTERS = [
     { url: 'https://kiut-programming.netlify.app/', mark: 'C++', color: '#6d4bc2', title: 'Programming I (C &amp; C++)', sub: '21 modul, onlayn kompilyator va Quiz Arena' },
-    { url: 'https://dsa-learnvisualizer.netlify.app/', mark: 'DS', color: '#17895c', title: 'Data Structures &amp; Algorithms', sub: 'Tuzilmalar va algoritmlarning interaktiv vizualizatsiyasi' }
+    { url: 'https://dsa-learnvisualizer.netlify.app/', mark: 'DS', color: '#17895c', title: 'Data Structures &amp; Algorithms', sub: 'Tuzilmalar va algoritmlarning interaktiv vizualizatsiyasi' },
+    { url: 'https://khumoyunsaydullayev.github.io/ingliz-tili/', mark: 'En', color: '#a3195b', title: 'Ingliz tili, A1–B1', sub: 'Grammatika, luğat, talaffuz va kundalik maşqlar' }
   ];
 
   var CONTACTS = [
@@ -277,9 +278,9 @@ print("Ketdik! 🚀")`;
       '<div class="ft-grid">' +
         '<div class="ft-about">' +
           '<a class="ft-brand" href="#/">Python<b>Darslik</b></a>' +
-          '<h3 class="ft-author">Humoyun Saydullayev</h3>' +
+          '<h3 class="ft-author">Khumoyun Saydullayev</h3>' +
           '<p>Öqituvçi &amp; dasturiy ta\'minot muhandisi. KIUT «Programming with Python» kursi asosidagi interaktiv darslik muallifi: tuşunarli darslar, brauzerda işlaydigan kod va har bir bob uçun testlar.</p>' +
-          '<p class="ft-org">🏛️ Kimyo International University in Tashkent (KIUT)</p>' +
+          '<p class="ft-org">Kimyo International University in Tashkent (KIUT)</p>' +
           '<h4>Boşqa darsliklar</h4>' + sister +
         '</div>' +
         '<div class="ft-ch"><h4>Boblar</h4>' + chapters + '</div>' +
@@ -288,7 +289,7 @@ print("Ketdik! 🚀")`;
           contacts +
         '</div>' +
       '</div>' +
-      '<div class="ft-bottom"><span>© 2026 Humoyun Saydullayev · Kimyo International University in Tashkent</span>' +
+      '<div class="ft-bottom"><span>© 2026 Khumoyun Saydullayev · Kimyo International University in Tashkent</span>' +
       '<span>Natijalaringiz faqat şu brauzerda saqlanadi</span></div>' +
       '</footer>';
   }

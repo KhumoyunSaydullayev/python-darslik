@@ -798,3 +798,6 @@ code { background: var(--brand-soft); color: var(--brand-ink); border-radius: 4p
 /* Kod: ligaturalarsiz (<= belgisi ≤ ga aylanmasin), qator raqamlari kod bilan bir tekisda */
 code, pre, textarea, .ed-code, .ed-gutter { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
 .ed-gutter { line-height: var(--lh); }
+
+/* Footer sarlavhalari: katta harfsiz */
+.footer h4 { text-transform: none; letter-spacing: 0; font-size: 14.5px; font-weight: 700; }
